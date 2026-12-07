@@ -24,17 +24,17 @@ resource "aws_instance" "myec2-3" {
   tags                   = var.tags
 }
 resource "aws_security_group" "mysg" {
-  vpc_id = "vpc-0f12b731f929bacd5"
-  name   = "my-security-group"
+  vpc_id      = "vpc-0f12b731f929bacd5"
+  name        = "my-security-group"
   description = "My security group"
- ingress {
+  ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0/0"]
-    }
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 }
-  
+
 
 data "aws_ami" "myami" {
   most_recent = true
