@@ -1,4 +1,4 @@
 locals {
-  availability_zones = "us-east-1a"
-  
-  }
+  availability_zones = ["ap-south-1a", "ap-south-1b"]
+}
+

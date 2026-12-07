@@ -1,12 +1,12 @@
 
 resource "aws_instance" "myec2" {
-  count = 2
+  count                  = 2
   ami                    = var.ami
   instance_type          = var.instance_type
   key_name               = var.key_name
   vpc_security_group_ids = var.vpc_security_group_ids
   tags                   = var.tags
-  availability_zone      = local.availability_zones
+  availability_zone      = local.availability_zones[count.index]
 }
 
 resource "aws_instance" "myec2-2" {
@@ -20,20 +20,34 @@ resource "aws_instance" "myec2-3" {
   ami                    = data.aws_ami.myami.id
   instance_type          = var.instance_type
   key_name               = var.key_name
-  vpc_security_group_ids = data.aws_mysecurity_group.mysecuritygroup.id
+  vpc_security_group_ids = aws_security_group.mysg.id
   tags                   = var.tags
 }
+resource "aws_security_group" "mysg" {
+  vpc_id = "vpc-0f12b731f929bacd5"
+  name   = "my-security-group"
+  description = "My security group"
+ ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0/0"]
+    }
+}
+  
 
 data "aws_ami" "myami" {
   most_recent = true
-  owners      = ["self"]
+  owners      = ["amazon"]
   filter {
     name   = "name"
-    values = ["my-custom-ami"]
+    values = ["al2023-ami-2023.*-x86_64"]
+
   }
-  
+
+
 }
-data"aws_mysecurity_group" "mysecuritygroup" {
+data "aws_security_group" "mysecuritygroup" {
   filter {
     name   = "group-name"
     values = ["my-security-group"]
