@@ -6,7 +6,7 @@ resource "aws_instance" "myec2" {
   key_name               = var.key_name
   vpc_security_group_ids = var.vpc_security_group_ids
   tags                   = var.tags
-  availability_zone      = local.availability_zones[count.index]
+  subnet_id              = aws_subnet.public_subnet.id
 }
 
 resource "aws_instance" "myec2-2" {
