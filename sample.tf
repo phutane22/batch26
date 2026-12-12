@@ -1,6 +1,5 @@
 
 resource "aws_instance" "myec2" {
-  count                  = 2
   ami                    = var.ami
   instance_type          = var.instance_type
   key_name               = var.key_name
@@ -24,7 +23,7 @@ resource "aws_instance" "myec2-3" {
   tags                   = var.tags
 }
 resource "aws_security_group" "mysg1" {
-  vpc_id      = "vpc-077f9748fa0ced295"
+  vpc_id      = "aws_vpc.myvpc.id"
   name        = "my-security-group-22"
   description = "My security group"
   ingress {
