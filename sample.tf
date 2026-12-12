@@ -20,12 +20,12 @@ resource "aws_instance" "myec2-3" {
   ami                    = data.aws_ami.myami.id
   instance_type          = var.instance_type
   key_name               = var.key_name
-  vpc_security_group_ids = aws_security_group.mysg.id
+  vpc_security_group_ids = [aws_security_group.mysg1.id]
   tags                   = var.tags
 }
-resource "aws_security_group" "mysg" {
-  vpc_id      = "vpc-0f12b731f929bacd5"
-  name        = "my-security-group"
+resource "aws_security_group" "mysg1" {
+  vpc_id      = "vpc-077f9748fa0ced295"
+  name        = "my-security-group-22"
   description = "My security group"
   ingress {
     from_port   = 22
