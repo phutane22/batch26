@@ -17,7 +17,7 @@ variable "key_name" {
 variable "ami" {
   type        = string
   description = "ami of the instance"
-  default     = "ami-0cd977c8141478382"
+  default     = "ami-03bdb1b129bc4e668"
 }
 variable "ami2" {
   type        = string
@@ -33,7 +33,6 @@ variable "tags" {
   type        = map(string)
   description = "tags for the instance"
   default = {
-    Name       = "myec2instance"
     Name       = "sanika"
     department = "IT"
     project    = "mars"

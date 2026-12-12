@@ -1,4 +1,4 @@
 import {
-  to = aws_instance.myec2[0]
-  id = "i-0714d46cb7d8c123f"
+  to = aws_instance.myec2
+  id = "i-0d657a21f7cd2a605"
 }

@@ -1,8 +1,6 @@
-resource "aws_vpc" "myvpc" {
-  cidr_block = var.vpc-cidr
-  tags = {
-    Name = "myvpc"
-  }
+data "aws_vpc" "myvpc" {
+  id = "vpc-077f9748fa0ced295"
+
 }
 resource "aws_subnet" "public_subnet" {
   vpc_id                  = aws_vpc.myvpc.id
@@ -40,3 +38,6 @@ resource "aws_route_table_association" "public_subnet_association" {
   route_table_id = aws_route_table.myrt.id
 }
 
+data "aws_vpc" "old_vpc" {
+  id = "vpc-077f9748fa0ced295"
+}

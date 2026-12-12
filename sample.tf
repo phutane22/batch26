@@ -3,27 +3,24 @@ resource "aws_instance" "myec2" {
   ami                    = var.ami
   instance_type          = var.instance_type
   key_name               = var.key_name
-  vpc_security_group_ids = var.vpc_security_group_ids
+  vpc_security_group_ids = ["sg-029849ac2e0d0b158"]
   tags                   = var.tags
-  subnet_id              = aws_subnet.public_subnet.id
+  subnet_id              = "subnet-039c2f6d11b72530c"
 }
 
 resource "aws_instance" "myec2-2" {
   ami                    = var.ami2
   instance_type          = var.instance_type
   key_name               = var.key_name
-  vpc_security_group_ids = var.vpc_security_group_ids
+  vpc_security_group_ids = ["sg-0f12b731f929bacd5"]
+  subnet_id              = "subnet-039c2f6d11b72530c"
   tags                   = var.tags
+
 }
-resource "aws_instance" "myec2-3" {
-  ami                    = data.aws_ami.myami.id
-  instance_type          = var.instance_type
-  key_name               = var.key_name
-  vpc_security_group_ids = [aws_security_group.mysg1.id]
-  tags                   = var.tags
-}
+
+
 resource "aws_security_group" "mysg1" {
-  vpc_id      = "aws_vpc.myvpc.id"
+  vpc_id      = data.aws_vpc.old_vpc.id
   name        = "my-security-group-22"
   description = "My security group"
   ingress {
@@ -54,7 +51,9 @@ data "aws_security_group" "mysecuritygroup" {
 }
 
 
-
+data "aws_vpc" "old_vpc" {
+  id = "vpc-077f9748fa0ced295"
+}
 
 
 
