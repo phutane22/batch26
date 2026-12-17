@@ -13,6 +13,8 @@
     - name: print animal name
       debug:
         msg: "{{ animal }}" 
+      vars:
+      animal: "lion"  
 
 
 
