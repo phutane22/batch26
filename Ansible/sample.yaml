@@ -4,6 +4,12 @@
     animal: "tiger"
   vars_files:
     - var.txt
+  prompt:
+
+    - name: "Enter your name"
+      prompt: "Please enter your animal name"    
+      private: no
+       
   tasks:
     - name: print a message
       debug:
