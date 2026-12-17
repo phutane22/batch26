@@ -13,7 +13,7 @@
     - name: print animal2 name
       debug:
         msg: "{{ animal }}" 
-     -name: print animal3 name
+    - name: print animal3 name
       debug:
         msg: "{{ animal }}"   
       vars:
