@@ -7,12 +7,15 @@
       debug:
         msg: "Hello, World!"
       
-    - name: animal name 
+    - name: animal1 name 
       debug:
         msg: "{{ animal }}"
-    - name: print animal name
+    - name: print animal2 name
       debug:
         msg: "{{ animal }}" 
+     -name: print animal3 name
+      debug:
+        msg: "{{ animal }}"   
       vars:
       animal: "lion"  
 
