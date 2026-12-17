@@ -1,5 +1,7 @@
 - name: my playbook
   hosts: all
+  vars:
+    animal: "tiger"
   tasks:
     - name: print a message
       debug:
@@ -7,6 +9,11 @@
       
     - name: animal name 
       debug:
-        msg: "tiger"
+        msg: "{{ animal }}"
+    - name: print animal name
+      debug:
+        msg: "{{ animal }}" 
 
 
+
+# global variables
